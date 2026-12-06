@@ -133,9 +133,16 @@ export function tapHotspot(game, targetId) {
 
 export function giveToDarno(game, itemId) {
   if (itemId === 'coffee') {
+    // Darno sips, finds it missing his wife's sweetness — and hands the
+    // cup back so Sari can sweeten it. The coffee stays in play: without
+    // it, the sugar would have nothing to sweeten.
     removeItem(game, 'coffee');
     setStage(game, 2);
-    sayLines(game, darnoHotCoffeeLines());
+    addItem(game, ITEM_DEFS.coffee);
+    sayLines(game, [
+      ...darnoHotCoffeeLines(),
+      { speaker: 'Sari', text: 'Saya bawa cangkirnya lagi, Pak. Sebentar saja.' },
+    ]);
     return true;
   }
   if (itemId === 'sweetcoffee') {
@@ -162,7 +169,8 @@ export function giveToDarno(game, itemId) {
 // Tapping Darno with empty hands starts the story (stage 0) or repeats
 // the current hint.
 export function tapDarno(game) {
-  if (game.stage === 0 && !game.started) {
+  if (game.stage === 0) {
+    // The order, repeated whenever Sari checks in with him.
     game.started = true;
     sayLines(game, darnoOrderLines());
     return;

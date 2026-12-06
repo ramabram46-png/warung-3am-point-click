@@ -113,6 +113,8 @@ function handleClick(game, x, y, restart) {
   if (spot) {
     if (selected) {
       const itemId = selected.id;
+      // The item is spent on this use: Sari's hand is empty again after.
+      game.selected = null;
       walkTo(game, spot.standX, () => useItemOnHotspot(game, itemId, spot.id));
     } else {
       walkTo(game, spot.standX, () => tapHotspot(game, spot.id));
@@ -122,6 +124,7 @@ function handleClick(game, x, y, restart) {
   if (darnoAt(x, y)) {
     if (selected) {
       const itemId = selected.id;
+      game.selected = null;
       walkTo(game, 980, () => giveToDarno(game, itemId));
     } else {
       walkTo(game, 980, () => tapDarno(game));

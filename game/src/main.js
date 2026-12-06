@@ -90,6 +90,9 @@ if (shotName) {
   game.screen = 'title';
 }
 
+// A tiny handle for play-testing from a headless browser: the live game.
+window.__warung = { game };
+
 let lastTime = performance.now();
 
 function frame(now) {
